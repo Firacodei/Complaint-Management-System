@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ambo CMS">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <title>All Complaints - Ambo University Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+</head>
+<body>
+
+  <nav class="main-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <img src="assets/images/logo.png" alt="Ambo University Logo">
+        <div class="brand-info">
+          <span class="brand-title">Ambo University</span>
+          <span class="brand-subtitle">Complaint Management System</span>
+        </div>
+      </a>
+      <ul class="nav-menu" id="navLinks"></ul>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle theme"><svg class="theme-switch-svg light" width="46" height="24" viewBox="0 0 46 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="0.5" y="0.5" width="45" height="23" rx="11.5" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><path d="M34.5 7.5a4.5 4.5 0 0 0 4.2 4.2 5 5 0 1 1-4.2-4.2z" fill="#94a3b8" opacity="0.45"/><circle cx="38" cy="8.5" r="0.8" fill="#94a3b8" opacity="0.45"/><g filter="drop-shadow(0 2px 4px rgba(0,0,0,0.18))"><circle cx="12" cy="12" r="9.5" fill="#ffffff" /><circle cx="12" cy="12" r="4.2" fill="#f59e0b" /><path d="M12 4.8v1.4M12 17.8v1.4M4.8 12h1.4M17.8 12h1.4M6.9 6.9l1 1M16.1 16.1l1 1M6.9 17.1l1-1M16.1 7.9l1-1" stroke="#f59e0b" stroke-width="1.3" stroke-linecap="round"/></g></svg></button>
+        <div id="navUserBadge"></div>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header" style="padding: 24px 20px;">
+        <span class="header-badge">Central Registry</span>
+        <h1>University Complaints Management</h1>
+        <p>Comprehensive register of all student submissions, teacher assignments, and resolution statuses.</p>
+      </div>
+
+      <div class="card" style="padding: 18px 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+          
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="adminFilterPills">
+            <button class="btn btn-sm btn-secondary active-filter" data-status="all">All Complaints</button>
+            <button class="btn btn-sm btn-secondary" data-status="pending">Pending</button>
+            <button class="btn btn-sm btn-secondary" data-status="in_progress">In Progress</button>
+            <button class="btn btn-sm btn-secondary" data-status="needs_confirmation">Needs Confirmation</button>
+            <button class="btn btn-sm btn-secondary" data-status="resolved">Resolved</button>
+            <button class="btn btn-sm btn-secondary" data-status="escalated">Escalated</button>
+            <button class="btn btn-sm btn-secondary" data-status="declined">Declined</button>
+          </div>
+
+          <div style="display: flex; gap: 10px; align-items: center; flex: 1 1 300px; justify-content: flex-end; flex-wrap: wrap;">
+            <select id="departmentFilter" style="max-width: 180px; padding: 7px 10px; font-size: 0.88rem;">
+              <option value="all">All Departments</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Electrical and Computer Engineering">Electrical & Computer Eng.</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+            </select>
+            <input type="text" id="adminSearchInput" placeholder="Search ID, title, student..." style="max-width: 220px; padding: 7px 12px; font-size: 0.88rem;">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Title</th>
+                <th>Course</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Assigned Teacher</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="allComplaintsTableBody">
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Ambo University Complaint Management System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+  <script>    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      let activeFilter = urlParams.get('status') || 'all';
+      let selectedDept = 'all';
+      let searchQuery = '';
+
+      const pillsContainer = document.getElementById('adminFilterPills');
+      if (activeFilter !== 'all') {
+        pillsContainer.querySelectorAll('button').forEach(btn => {
+          if (btn.dataset.status === activeFilter) {
+            btn.classList.add('active-filter');
+            btn.classList.remove('btn-secondary');
+          } else {
+            btn.classList.remove('active-filter');
+            btn.classList.add('btn-secondary');
+          }
+        });
+      }
+
+      function render() {
+        const all = window.AmboCMS.getComplaints();
+        let filtered = all;
+
+        if (activeFilter !== 'all') {
+          if (activeFilter === 'in_progress') {
+            filtered = filtered.filter(c => c.status === 'in_progress' || c.status === 'assigned');
+          } else {
+            filtered = filtered.filter(c => c.status === activeFilter);
+          }
+        }
+
+        if (selectedDept !== 'all') {
+          filtered = filtered.filter(c => c.department === selectedDept);
+        }
+
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          filtered = filtered.filter(c =>
+            c.id.toLowerCase().includes(q) ||
+            c.title.toLowerCase().includes(q) ||
+            c.studentName.toLowerCase().includes(q) ||
+            c.course.toLowerCase().includes(q)
+          );
+        }
+
+        const tbody = document.getElementById('allComplaintsTableBody');
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: 28px; color: var(--text-muted);">No complaints match the selected filters.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(c => {
+          let statusBadge = `<span class="status-badge status-${c.status}">${c.status.replace('_', ' ')}</span>`;
+          let teacherText = c.assignedTeacher || '<span style="color:var(--text-muted);">Unassigned</span>';
+
+          let actions = `<a href="complaint_details.html?id=${c.id}" class="action-btn-a action-view-a">View</a>`;
+
+          if (c.status === 'pending') {
+            actions += `<a href="admin_assign.html?id=${c.id}" class="action-btn-a action-assign-a">Assign</a>`;
+            actions += `<a href="admin_escalate.html?id=${c.id}" class="action-btn-a action-escalate-a" title="Escalate to Committee">Escalate</a>`;
+          } else if (c.status === 'needs_confirmation') {
+            actions += `<a href="admin_confirm.html?id=${c.id}" class="action-btn-a action-confirm-a">Confirm</a>`;
+          } else if (c.status === 'escalated' || c.status === 'committee_review') {
+            actions += `<a href="committee_complaint_details.html?id=${c.id}" class="action-btn-a action-view-a">Dossier</a>`;
+          }
+
+          return `
+            <tr>
+              <td><strong>${c.id}</strong></td>
+              <td>${c.studentName}</td>
+              <td><a href="complaint_details.html?id=${c.id}" class="table-link">${c.title}</a></td>
+              <td>${c.course}</td>
+              <td>${c.department}</td>
+              <td>${statusBadge}</td>
+              <td>${teacherText}</td>
+              <td>${c.submittedDate}</td>
+              <td>
+                <div class="actions-cell">
+                  ${actions}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      pillsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+
+        pillsContainer.querySelectorAll('button').forEach(b => {
+          b.classList.remove('active-filter');
+          b.classList.add('btn-secondary');
+        });
+
+        btn.classList.add('active-filter');
+        btn.classList.remove('btn-secondary');
+
+        activeFilter = btn.dataset.status;
+        render();
+      });
+
+      document.getElementById('departmentFilter').addEventListener('change', (e) => {
+        selectedDept = e.target.value;
+        render();
+      });
+
+      document.getElementById('adminSearchInput').addEventListener('input', window.AmboCMS.debounce((e) => {
+        searchQuery = e.target.value.trim();
+        render();
+      }, 200));
+
+      render();
+    });
+  </script>
+</body>
+</html>

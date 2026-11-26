@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing & Logs
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Production Build
+build/
+dist/
+out/
+
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDEs & System Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Local tools & agents
+.agents/
+.gemini/
+
+AGENTS.md
+GEMINI.md
+skills-lock.json
+
+# Prototypes & Local Dev Preview Servers
+preview_option_a/
+preview_option_b/
+index_option_a.html
+index_option_b.html
+serve_both.py

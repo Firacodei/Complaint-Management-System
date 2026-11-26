@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#991b1b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ambo CMS">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <title>Disciplinary Committee Portal - Ambo University CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+</head>
+<body>
+
+  <nav class="main-nav">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <img src="assets/images/logo.png" alt="Ambo University Logo">
+        <div class="brand-info">
+          <span class="brand-title">Ambo University</span>
+          <span class="brand-subtitle">Complaint Management System</span>
+        </div>
+      </a>
+      <ul class="nav-menu" id="navLinks"></ul>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" aria-label="Toggle theme"><svg class="theme-switch-svg light" width="46" height="24" viewBox="0 0 46 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="0.5" y="0.5" width="45" height="23" rx="11.5" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><path d="M34.5 7.5a4.5 4.5 0 0 0 4.2 4.2 5 5 0 1 1-4.2-4.2z" fill="#94a3b8" opacity="0.45"/><circle cx="38" cy="8.5" r="0.8" fill="#94a3b8" opacity="0.45"/><g filter="drop-shadow(0 2px 4px rgba(0,0,0,0.18))"><circle cx="12" cy="12" r="9.5" fill="#ffffff" /><circle cx="12" cy="12" r="4.2" fill="#f59e0b" /><path d="M12 4.8v1.4M12 17.8v1.4M4.8 12h1.4M17.8 12h1.4M6.9 6.9l1 1M16.1 16.1l1 1M6.9 17.1l1-1M16.1 7.9l1-1" stroke="#f59e0b" stroke-width="1.3" stroke-linecap="round"/></g></svg></button>
+        <div id="navUserBadge"></div>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content" style="padding: 24px 0 40px;">
+    <div class="container">
+      
+      <div class="welcome-header committee-header">
+        <h1 id="committeeHeaderTitle">Disciplinary Committee Portal</h1>
+        <p id="committeeHeaderSubtitle">Review escalated misconduct cases and register official decisions and actions reached during committee meetings.</p>
+      </div>
+
+      <div class="quick-links">
+        <h3>Docket Actions</h3>
+        <a href="#docketTable">Active Inquiries</a>
+        <a href="admin_all_complaints.html">All System Complaints</a>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <h2 id="statTotalEscalated" style="color: #991b1b;">0</h2>
+          <p>Total Docket Cases</p>
+        </div>
+        <div class="stat-card">
+          <h2 id="statAwaitingHearing" style="color: #b45309;">0</h2>
+          <p>Awaiting Committee Meeting Decision</p>
+        </div>
+        <div class="stat-card">
+          <h2 id="statDecisionsRendered" style="color: #059669;">0</h2>
+          <p>Decisions Concluded</p>
+        </div>
+        <div class="stat-card">
+          <h2 id="statSeriousSeverity" style="color: #dc2626;">0</h2>
+          <p>Serious / Critical Severity</p>
+        </div>
+      </div>
+
+      <div class="card" id="docketTable">
+        <div class="card-title">
+          <h3>Escalated Cases Awaiting Committee Review</h3>
+          <span style="font-size: 0.88rem; color: var(--text-muted);">Formal Statutory Inquiry Docket</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Case ID</th>
+                <th>Complainant</th>
+                <th>Complaint Subject</th>
+                <th>Department</th>
+                <th>Severity</th>
+                <th>Docket Status</th>
+                <th>Date Escalated</th>
+                <th>Committee Action</th>
+              </tr>
+            </thead>
+            <tbody id="committeeTableBody">
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 1.05rem; margin-bottom: 8px; color: var(--text-main);">Statutory Committee Jurisdiction & Charter</h3>
+        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0;">
+          Under Ambo University Senate Legislation, the Disciplinary Committee exercises formal jurisdiction over complaints involving retaliatory grading threats, intimidation, academic integrity breaches, and ethical violations. Departmental mediation ceases once a complaint is formally escalated to this docket. All decisions are logged with a cryptographic audit signature.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Copyright &copy; 2026 Ambo University Complaint Management System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+  <script>    document.addEventListener('DOMContentLoaded', () => {
+      const user = window.AmboCMS.getCurrentUser();
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      if (user.role !== 'committee' && user.role !== 'admin') {
+        window.AmboCMS.showToast('Access restricted: Committee portal is reserved for Disciplinary Committee members.', 'danger');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1200);
+        return;
+      }
+
+      const all = window.AmboCMS.getComplaints();
+      const escalatedCases = all.filter(c => c.status === 'escalated' || c.status === 'committee_review' || (c.committeeDecision && c.committeeDecision.length > 0));
+      const awaiting = all.filter(c => c.status === 'escalated' || c.status === 'committee_review');
+      const resolvedByCommittee = all.filter(c => c.committeeDecision && c.committeeDecision.length > 0);
+      const seriousCases = all.filter(c => c.severity === 'serious');
+
+      document.getElementById('statTotalEscalated').textContent = escalatedCases.length;
+      document.getElementById('statAwaitingHearing').textContent = awaiting.length;
+      document.getElementById('statDecisionsRendered').textContent = resolvedByCommittee.length;
+      document.getElementById('statSeriousSeverity').textContent = seriousCases.length;
+
+      const tbody = document.getElementById('committeeTableBody');
+
+      if (escalatedCases.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 28px; color: var(--text-muted);">
+              <strong>Docket Clear</strong> — There are currently no cases referred to the University Disciplinary Committee.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = escalatedCases.map(c => {
+        let statusBadge = `<span class="status-badge status-${c.status}">${c.status === 'resolved' ? 'Decision Concluded' : 'Committee Docket'}</span>`;
+        let severityBadge = c.severity === 'serious' 
+          ? `<span class="severity-badge severity-serious">Serious</span>`
+          : `<span class="badge" style="background:#f1f5f9; color:#475569; font-size:0.75rem;">Normal</span>`;
+
+        let actionBtns = `<a href="committee_complaint_details.html?id=${c.id}" class="action-btn-a action-view-a">Review Case</a>`;
+
+        if (c.status === 'escalated' || c.status === 'committee_review') {
+          actionBtns += `
+            <a href="committee_decision.html?id=${c.id}" class="action-btn-a action-escalate-a">Record Meeting Decision</a>
+          `;
+        }
+
+        return `
+          <tr>
+            <td><strong>${c.id}</strong></td>
+            <td>${c.studentName}</td>
+            <td><a href="committee_complaint_details.html?id=${c.id}" class="table-link">${c.title}</a></td>
+            <td>${c.department}</td>
+            <td>${severityBadge}</td>
+            <td>${statusBadge}</td>
+            <td>${c.submittedDate}</td>
+            <td>
+              <div class="actions-cell">
+                ${actionBtns}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    });
+  </script>
+</body>
+</html>
